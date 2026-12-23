@@ -34,7 +34,7 @@ Then copy the command for your hardware. The first start downloads the weights.
 [![Inkling 2 Mini bit225 on 1x DGX Spark, 128 GB: 168.5 tok/s for one session, 362.6 tok/s in total for 8 sessions, 3,912 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#8d440c5310c281c825b0868b4fdc3e384293dee7 serve
+tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#95d2b63417f3c19fcb5e2d41bd57ed3b355b4a1c serve
 ```
 
 Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 44 minutes: 530 requests finished with no errors, and at least 13.4 GiB of memory stayed free.
