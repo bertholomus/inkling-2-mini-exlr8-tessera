@@ -1,0 +1,33 @@
+# title: Inkling 2 Mini bit225
+# hardware: 1x DGX Spark, 128 GB
+# min_tesserax: 0.8.20
+# tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 44 minutes: 530 requests finished with no errors, and at least 13.4 GiB of memory stayed free.
+name = "inkling-2-mini"
+
+[config."generation_config.json"]
+min_p = 0.1
+temperature = 0.6
+top_k = 20
+top_p = 0.95
+
+[lower]
+compute = "bf16"
+
+[serve]
+draft = "auto"
+guided = true
+kv_cache_tokens = 5242880
+kv_dtype = "fp8"
+manifest = "bit225"
+max_batch_rows = 2048
+max_model_len = 1048576
+reuse_prefix = true
+sampling_defaults = "model"
+served_model_name = "inkling-2-mini"
+slots = 8
+spec_adaptive = true
+task = "generate"
+weight_dtype = "mxfp8"
+
+[weights]
+hf = "kindlingai/inkling-2-mini-exlr8-bit225@98e823b483cd0edaf7ed964300615d1625388f9b"
