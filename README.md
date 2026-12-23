@@ -51,3 +51,12 @@ So the misses come mostly from very long lists, not from a busy server. If you n
 ## Leave thinking on
 
 Thinking is on by default. If you turn it off, the model sometimes thinks anyway on longer prompts and then gives its answer a second time, so "76" can come back as "7676". It also happens without the drafter, so the drafter is not the cause.
+
+## Long agent sessions
+
+This model is a poor fit for agent work on a long history. [RealMark](https://github.com/kindlingai/realmark) sends it tool calls on top of about 90K tokens of history, and it could not finish the test on tesserax 0.8.20 (2026-12-23), so it has no score:
+
+- Thinking on: it used almost the whole 8,192-token reply limit on thinking.
+- Thinking off: it got stuck repeating one word until it reached the same limit.
+
+It is not specific to this recipe. On an older tesserax (0.6.6), bit225 finished the test but got only 34% to 49% of the answers right, and the larger bit325 build got stuck too.
