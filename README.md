@@ -1,6 +1,12 @@
 # Inkling 2 Mini recipes for Tessera
 
-Recipes by Bertholomus AI for running Inkling 2 Mini with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
+<!-- banner:start -->
+![Inkling 2 Mini recipes for Tessera](docs/banner.svg)
+<!-- banner:end -->
+
+Tested settings for running Inkling 2 Mini with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
+
+**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [The weights](#the-weights) · [License](#license)**
 
 ## Measured speed
 
@@ -20,7 +26,7 @@ Install tesserax 0.8.20 or newer. If `tesserax --version` shows an older one:
 npm install -g @kindlingai/tessera@0.8.20
 ```
 
-Then copy the command for your hardware below. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+Then copy the command for your hardware. The first start downloads the weights.
 
 <!-- recipes:start -->
 ### 1x DGX Spark, 128 GB: Inkling 2 Mini bit225
@@ -31,17 +37,46 @@ Then copy the command for your hardware below. The first start downloads the wei
 tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#8d440c5310c281c825b0868b4fdc3e384293dee7 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 44 minutes: 530 requests finished with no errors, and at least 13.4 GiB of memory stayed free.
+Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 44 minutes: 530 requests finished with no errors, and at least 13.4 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x/)**
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
 
+## Connect your app
+
+Any app that speaks the OpenAI API works. Start the recipe with `--host 0.0.0.0 --port 8000`, then use `http://<your-machine>:8000/v1` as the address and `inkling-2-mini` as the model name.
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "inkling-2-mini", "messages": [{"role": "user", "content": "Write a haiku about winter."}]}'
+```
+
+<!-- quality:start -->
+
+<!-- quality:end -->
+
+<!-- weights:start -->
+## The weights
+
+![How close these weights stay to the original](docs/weights.svg)
+
+| Weights | Bits per expert weight | KL divergence | Same next word as the original |
+|---|---|---|---|
+| **EXLR8 bit225** (used here) | 2.25 | 0.031 | 93.7% |
+| EXLR8 bit325 | 3.25 | 0.015 | 96.0% |
+| EXLR8 k4 | 4.00 | 0.010 | 96.9% |
+
+These are our own numbers, from the [weights page](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.
+
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit225 means 2.25 bits per expert weight on average.
+<!-- weights:end -->
+
 ## Links
 
 - Every recipe and its numbers: [bertholomus.com/recipes](https://bertholomus.com/recipes/)
-- The engine: [kindlingai/tessera](https://github.com/kindlingai/tessera)
 - Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
 - Weights: [kindlingai/inkling-2-mini-exlr8-bit225](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225), with the drafter inside
 - To change a recipe, clone this repo, edit its `recipe.toml`, and run `tesserax --recipe ./<folder> serve`.

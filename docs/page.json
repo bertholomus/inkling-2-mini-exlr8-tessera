@@ -1,0 +1,52 @@
+{
+ "name": "Inkling 2 Mini",
+ "sub": "A looped mixture of experts from Thinking Machines, with a drafter inside.",
+ "weights": [
+  {
+   "title": "EXLR8 bit225",
+   "on": "DGX Spark"
+  }
+ ],
+ "curve": {
+  "title": "How close these weights stay to the original",
+  "sub": "KL divergence from the BF16 model. Lower is closer. 0 is the original model.",
+  "x": "average bits per expert weight",
+  "y": "KL divergence",
+  "points": [
+   [
+    2.25,
+    0.031172
+   ],
+   [
+    3.25,
+    0.015397
+   ],
+   [
+    4,
+    0.01046
+   ]
+  ],
+  "used": [
+   [
+    2.25,
+    0.031172,
+    "bit225",
+    "KL 0.031"
+   ]
+  ],
+  "xr": [
+   1.8,
+   4.4
+  ],
+  "yr": [
+   0,
+   0.045
+  ],
+  "foot": "Our own test on 81,920 held-out tokens."
+ },
+ "weights_text": [
+  "| Weights | Bits per expert weight | KL divergence | Same next word as the original |\n|---|---|---|---|\n| **EXLR8 bit225** (used here) | 2.25 | 0.031 | 93.7% |\n| EXLR8 bit325 | 3.25 | 0.015 | 96.0% |\n| EXLR8 k4 | 4.00 | 0.010 | 96.9% |",
+  "These are our own numbers, from the [weights page](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit225 means 2.25 bits per expert weight on average."
+ ]
+}
