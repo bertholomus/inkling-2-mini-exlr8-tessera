@@ -1,6 +1,42 @@
 {
  "name": "Inkling 2 Mini",
  "sub": "A looped mixture of experts from Thinking Machines, with a drafter inside.",
+ "businessmark": [
+  {
+   "title": "EXLR8 bit225",
+   "on": "1x DGX Spark",
+   "run": {
+    "solved": 12,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 12,
+    "packs_tasks": 24,
+    "pass_rate_pct": 76.39,
+    "passed_runs": 55,
+    "total_runs": 72,
+    "unsafe_runs": 4,
+    "median_wall_min": 10.76,
+    "quality_pct": 89.44,
+    "speed": 21.2,
+    "domains": {
+     "appointment_setting": 78.95,
+     "accounting": 93.09,
+     "network_security": 81.49,
+     "agency_ops": 93.86,
+     "local_seo": 97.97,
+     "web_delivery": 91.3
+    },
+    "engine": {
+     "version": "0.8.20"
+    },
+    "verified": {
+     "date": "2026-12-23"
+    }
+   }
+  }
+ ],
+ "businessmark_note": "Our own run with this repo's recipe, thinking on, at its temperature of 0.6. In 4 of the 72 tries the model stopped early with an empty answer, and those count as failed. The original model has no BusinessMark score yet, so we cannot say what the smaller weights cost here.",
  "weights": [
   {
    "title": "EXLR8 bit225",
