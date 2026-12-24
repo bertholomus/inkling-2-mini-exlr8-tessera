@@ -48,6 +48,7 @@ Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 44 minutes: 530 requ
 [![Inkling 2 Mini bit225 on Mac mini M4, 24 GB: 48.7 tok/s for one session, 51.4 tok/s in total for 2 sessions, 221 tok/s prefill, 262,144 tokens of context](docs/cards/mac-mini-24gb.svg)](mac-mini-24gb/)
 
 ```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
 tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#1085da3991d1543c406243ff24426be2a9d7cd2a serve
 ```
 
@@ -60,6 +61,7 @@ Tested: 2026-12-23 on an M4 with tesserax 0.8.20. We filled all of the KV memory
 [![Inkling 2 Mini bit325 on Mac Studio, 256 GB: 225.1 tok/s for one session, 327.6 tok/s in total for 8 sessions, 3,427 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
 
 ```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
 tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#7c2b697c6c46a3590f30f57f29f3ac9042bb4335 serve
 ```
 
