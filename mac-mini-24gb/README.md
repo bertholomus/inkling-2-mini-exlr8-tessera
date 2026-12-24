@@ -9,8 +9,11 @@ You need a Mac mini with an M4 and 24 GB of memory, about 25 GB of free disk, an
 The main [README](https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
 
 ```bash
+ulimit -n 10240
 tesserax --recipe ./mac-mini-24gb serve
 ```
+
+The first line matters on a Mac. macOS lets a Terminal window open 256 files at a time, and loading the weights can need more. If tesserax stops with "Too many open files", this is why.
 
 The first start downloads about 19 GB. The drafter is part of the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
