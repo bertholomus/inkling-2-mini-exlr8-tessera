@@ -14,6 +14,7 @@ Tested settings for running Inkling 2 Mini with [Tessera](https://github.com/kin
 | Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
 |---|---|---|---|---|---|---|
 | 1x DGX Spark, 128 GB | [Inkling 2 Mini bit225](#1x-dgx-spark-128-gb-inkling-2-mini-bit225) | **168.5** | **362.6** (8 sessions) | **3,912** (32K) | 1M | 5,242,880 fp8 |
+| Mac mini M4, 24 GB | [Inkling 2 Mini bit225](#mac-mini-m4-24-gb-inkling-2-mini-bit225) | **48.7** | **51.4** (2 sessions) | **221** (32K) | 262,144 | 262,144 fp8 |
 
 Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
@@ -40,6 +41,18 @@ tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tesser
 Tested: 2026-12-23 with tesserax 0.8.20. 8 sessions ran for 44 minutes: 530 requests finished with no errors, and at least 13.4 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x/)**
+
+### Mac mini M4, 24 GB: Inkling 2 Mini bit225
+
+[![Inkling 2 Mini bit225 on Mac mini M4, 24 GB: 48.7 tok/s for one session, 51.4 tok/s in total for 2 sessions, 221 tok/s prefill, 262,144 tokens of context](docs/cards/mac-mini-24gb.svg)](mac-mini-24gb/)
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#1085da3991d1543c406243ff24426be2a9d7cd2a serve
+```
+
+Tested: 2026-12-23 on an M4 with tesserax 0.8.20. We filled all of the KV memory, then 2 sessions ran for 40 minutes: 103 requests finished with no errors, and at least 7% of memory stayed free.
+
+**[Recipe and full results](mac-mini-24gb/)**
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
