@@ -38,7 +38,8 @@ We first filled all 262,144 tokens of KV memory with two long documents. Then 2 
 - The lowest free memory was 7%. The Mac was already using 6.6 GB of swap for its other apps, and that rose by up to 1.8 GB.
 - The longest wait for an answer was about 4 minutes.
 - All 5 picture tests passed.
-- The model found the right item in a long list 36 times out of 38.
+- During the 40 minutes the model found the right item in a list 36 times out of 38.
+- It got one of the two long documents wrong: asked about one line in 131K tokens, it was right once and wrong once.
 
 ## Leave thinking on
 
