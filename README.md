@@ -81,7 +81,13 @@ curl http://localhost:8000/v1/chat/completions \
 ```
 
 <!-- quality:start -->
+## Answer quality
 
+### BusinessMark
+
+[![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
+
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Our own run with this repo's recipe, thinking on, at its temperature of 0.6. In 4 of the 72 tries the model stopped early with an empty answer, and those count as failed. The original model has no BusinessMark score yet, so we cannot say what the smaller weights cost here.
 <!-- quality:end -->
 
 <!-- weights:start -->
