@@ -87,7 +87,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Our own run with this repo's recipe, thinking on, at its temperature of 0.6. In 4 of the 72 tries the model stopped early with an empty answer, and those count as failed. The original model has no BusinessMark score yet, so we cannot say what the smaller weights cost here.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. This is our own run with this repo's recipe, with thinking on and a temperature of 0.6. In 4 of the 72 tries the model kept thinking until it hit the limit of 32,768 tokens, three times in a row, so those tries failed. In long jobs like these, set a token limit in your app and retry when an answer comes back empty. The original model has no BusinessMark score yet, so we cannot say how much the smaller weights matter here.
 <!-- quality:end -->
 
 <!-- weights:start -->
