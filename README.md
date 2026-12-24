@@ -11,13 +11,13 @@ Tested settings for running Inkling 2 Mini with [Tessera](https://github.com/kin
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | Many sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x DGX Spark, 128 GB | [Inkling 2 Mini bit225](#1x-dgx-spark-128-gb-inkling-2-mini-bit225) | **168.5** | **362.6** (8 sessions) | **3,912** (32K) | 1M | 5,242,880 fp8 |
-| Mac mini M4, 24 GB | [Inkling 2 Mini bit225](#mac-mini-m4-24-gb-inkling-2-mini-bit225) | **48.7** | **51.4** (2 sessions) | **221** (32K) | 262,144 | 262,144 fp8 |
-| Mac Studio, 256 GB | [Inkling 2 Mini bit325](#mac-studio-256-gb-inkling-2-mini-bit325) | **225.1** | **327.6** (8 sessions) | **3,427** (32K) | 1M | 4,194,304 bf16 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [bit225](#1x-dgx-spark-128-gb-inkling-2-mini-bit225) | **168.5** | **362.6**&nbsp;(8&nbsp;sessions) | **3,912** | 1M | 5,242,880&nbsp;fp8 |
+| Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [bit225](#mac-mini-m4-24-gb-inkling-2-mini-bit225) | **48.7** | **51.4**&nbsp;(2&nbsp;sessions) | **221** | 262,144 | 262,144&nbsp;fp8 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [bit325](#mac-studio-256-gb-inkling-2-mini-bit325) | **225.1** | **327.6**&nbsp;(8&nbsp;sessions) | **3,427** | 1M | 4,194,304&nbsp;bf16 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
