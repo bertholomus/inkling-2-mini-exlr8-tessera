@@ -68,8 +68,6 @@ Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 51 mi
 **[Recipe and full results](mac-studio-256gb/)**
 <!-- recipes:end -->
 
-More setups are being tested and will be added here when they pass.
-
 ## Connect your app
 
 Any app that speaks the OpenAI API works. Start the recipe with `--host 0.0.0.0 --port 8000`, then use `http://<your-machine>:8000/v1` as the address and `inkling-2-mini` as the model name.
@@ -104,7 +102,7 @@ These are our own numbers, from the weights pages ([bit225](https://huggingface.
 
 - Every recipe and its numbers: [bertholomus.com/recipes](https://bertholomus.com/recipes/)
 - Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
-- Weights: [kindlingai/inkling-2-mini-exlr8-bit225](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225), with the drafter inside
+- Weights, with the drafter inside: [bit225](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225) and [bit325](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-k2-k3-k4)
 - To change a recipe, clone this repo, edit its `recipe.toml`, and run `tesserax --recipe ./<folder> serve`.
 
 ## License
