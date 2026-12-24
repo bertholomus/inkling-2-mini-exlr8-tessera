@@ -15,6 +15,7 @@ Tested settings for running Inkling 2 Mini with [Tessera](https://github.com/kin
 |---|---|---|---|---|---|---|
 | 1x DGX Spark, 128 GB | [Inkling 2 Mini bit225](#1x-dgx-spark-128-gb-inkling-2-mini-bit225) | **168.5** | **362.6** (8 sessions) | **3,912** (32K) | 1M | 5,242,880 fp8 |
 | Mac mini M4, 24 GB | [Inkling 2 Mini bit225](#mac-mini-m4-24-gb-inkling-2-mini-bit225) | **48.7** | **51.4** (2 sessions) | **221** (32K) | 262,144 | 262,144 fp8 |
+| Mac Studio, 256 GB | [Inkling 2 Mini bit325](#mac-studio-256-gb-inkling-2-mini-bit325) | **225.1** | **327.6** (8 sessions) | **3,427** (32K) | 1M | 4,194,304 bf16 |
 
 Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
@@ -53,6 +54,18 @@ tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tesser
 Tested: 2026-12-23 on an M4 with tesserax 0.8.20. We filled all of the KV memory, then 2 sessions ran for 40 minutes: 103 requests finished with no errors, and at least 7% of memory stayed free.
 
 **[Recipe and full results](mac-mini-24gb/)**
+
+### Mac Studio, 256 GB: Inkling 2 Mini bit325
+
+[![Inkling 2 Mini bit325 on Mac Studio, 256 GB: 225.1 tok/s for one session, 327.6 tok/s in total for 8 sessions, 3,427 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/inkling-2-mini-exlr8-tessera#7c2b697c6c46a3590f30f57f29f3ac9042bb4335 serve
+```
+
+Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 51 minutes: 298 requests finished with no errors. In a second test the KV memory grew to its full size with 8 chats of 272K tokens, and at least 35% of memory stayed free.
+
+**[Recipe and full results](mac-studio-256gb/)**
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
@@ -76,15 +89,15 @@ curl http://localhost:8000/v1/chat/completions \
 
 ![How close these weights stay to the original](docs/weights.svg)
 
-| Weights | Bits per expert weight | KL divergence | Same next word as the original |
-|---|---|---|---|
-| **EXLR8 bit225** (used here) | 2.25 | 0.031 | 93.7% |
-| EXLR8 bit325 | 3.25 | 0.015 | 96.0% |
-| EXLR8 k4 | 4.00 | 0.010 | 96.9% |
+| Weights | Used on | Bits per expert weight | KL divergence | Same next word as the original |
+|---|---|---|---|---|
+| **EXLR8 bit225** | DGX Spark, Mac mini | 2.25 | 0.031 | 93.7% |
+| **EXLR8 bit325** | Mac Studio | 3.25 | 0.015 | 96.0% |
+| EXLR8 k4 | not used here | 4.00 | 0.010 | 96.9% |
 
-These are our own numbers, from the [weights page](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.
+These are our own numbers, from the weights pages ([bit225](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225), [bit325 and k4](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-k2-k3-k4)). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.
 
-**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit225 means 2.25 bits per expert weight on average.
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit225 means 2.25 bits per expert weight on average, and bit325 means 3.25.
 <!-- weights:end -->
 
 ## Links
