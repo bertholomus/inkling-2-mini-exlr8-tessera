@@ -1,0 +1,33 @@
+# title: Inkling 2 Mini bit225
+# hardware: Mac mini M4, 24 GB
+# min_tesserax: 0.8.20
+# tested: 2026-12-23 on an M4 with tesserax 0.8.20. We filled all of the KV memory, then 2 sessions ran for 40 minutes: 103 requests finished with no errors, and at least 7% of memory stayed free.
+name = "inkling-2-mini"
+
+[config."generation_config.json"]
+min_p = 0.1
+temperature = 0.6
+top_k = 20
+top_p = 0.95
+
+[lower]
+compute = "bf16"
+
+[serve]
+draft = "auto"
+guided = true
+head_dtype = "mxfp8"
+kv_cache_tokens = 262144
+kv_dtype = "fp8"
+manifest = "bit225"
+max_batch_rows = 1024
+max_model_len = 262144
+reuse_prefix = true
+sampling_defaults = "model"
+served_model_name = "inkling-2-mini"
+slots = 2
+spec_adaptive = true
+task = "generate"
+
+[weights]
+hf = "kindlingai/inkling-2-mini-exlr8-bit225@98e823b483cd0edaf7ed964300615d1625388f9b"
