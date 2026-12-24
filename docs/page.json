@@ -4,7 +4,7 @@
  "weights": [
   {
    "title": "EXLR8 bit225",
-   "on": "DGX Spark"
+   "on": "DGX Spark, Mac mini"
   }
  ],
  "curve": {
