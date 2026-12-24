@@ -36,7 +36,7 @@
    }
   }
  ],
- "businessmark_note": "Our own run with this repo's recipe, thinking on, at its temperature of 0.6. In 4 of the 72 tries the model stopped early with an empty answer, and those count as failed. The original model has no BusinessMark score yet, so we cannot say what the smaller weights cost here.",
+ "businessmark_note": "This is our own run with this repo's recipe, with thinking on and a temperature of 0.6. In 4 of the 72 tries the model kept thinking until it hit the limit of 32,768 tokens, three times in a row, so those tries failed. In long jobs like these, set a token limit in your app and retry when an answer comes back empty. The original model has no BusinessMark score yet, so we cannot say how much the smaller weights matter here.",
  "weights": [
   {
    "title": "EXLR8 bit225",
