@@ -5,6 +5,10 @@
   {
    "title": "EXLR8 bit225",
    "on": "DGX Spark, Mac mini"
+  },
+  {
+   "title": "EXLR8 bit325",
+   "on": "Mac Studio"
   }
  ],
  "curve": {
@@ -19,7 +23,7 @@
    ],
    [
     3.25,
-    0.015397
+    0.015019
    ],
    [
     4,
@@ -32,6 +36,12 @@
     0.031172,
     "bit225",
     "KL 0.031"
+   ],
+   [
+    3.25,
+    0.015019,
+    "bit325",
+    "KL 0.015"
    ]
   ],
   "xr": [
@@ -45,8 +55,8 @@
   "foot": "Our own test on 81,920 held-out tokens."
  },
  "weights_text": [
-  "| Weights | Bits per expert weight | KL divergence | Same next word as the original |\n|---|---|---|---|\n| **EXLR8 bit225** (used here) | 2.25 | 0.031 | 93.7% |\n| EXLR8 bit325 | 3.25 | 0.015 | 96.0% |\n| EXLR8 k4 | 4.00 | 0.010 | 96.9% |",
-  "These are our own numbers, from the [weights page](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.",
-  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit225 means 2.25 bits per expert weight on average."
+  "| Weights | Used on | Bits per expert weight | KL divergence | Same next word as the original |\n|---|---|---|---|---|\n| **EXLR8 bit225** | DGX Spark, Mac mini | 2.25 | 0.031 | 93.7% |\n| **EXLR8 bit325** | Mac Studio | 3.25 | 0.015 | 96.0% |\n| EXLR8 k4 | not used here | 4.00 | 0.010 | 96.9% |",
+  "These are our own numbers, from the weights pages ([bit225](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225), [bit325 and k4](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-k2-k3-k4)). [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. bit225 means 2.25 bits per expert weight on average, and bit325 means 3.25."
  ]
 }
